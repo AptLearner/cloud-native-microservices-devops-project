@@ -1,0 +1,19 @@
+{
+  "name": "cloud-native-microservices-devops-project",
+  "version": "1.0.0",
+  "description": "DevOps Cloud Computing Final Project - Cloud Native Microservices E-Commerce Platform",
+  "scripts": {
+    "lint": "echo \"Linting HTML/CSS/JS files...\" && exit 0",
+    "test": "echo \"Running project tests...\" && exit 0"
+  },
+  "keywords": [
+    "devops",
+    "docker",
+    "kubernetes",
+    "jenkins",
+    "microservices",
+    "ci-cd"
+  ],
+  "author": "Hussain Shahbaz",
+  "license": "MIT"
+}

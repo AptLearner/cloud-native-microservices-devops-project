@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CloudCart DevOps Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">CloudCart</div>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#pipeline">Pipeline</a>
+      <a href="#kubernetes">Kubernetes</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Cloud-Native E-Commerce DevOps Platform</h1>
+    <p>
+      A containerized microservices platform deployed using Docker,
+      Kubernetes, Jenkins, GitHub Actions, and Render.
+    </p>
+    <button onclick="showMessage()">Check Deployment</button>
+    <p id="status"></p>
+  </section>
+
+  <section id="services" class="cards">
+    <div class="card">
+      <h2>User Service</h2>
+      <p>Handles registration, login, profile, and authentication.</p>
+    </div>
+
+    <div class="card">
+      <h2>Product Service</h2>
+      <p>Manages product catalog, inventory, and product details.</p>
+    </div>
+
+    <div class="card">
+      <h2>Order Service</h2>
+      <p>Processes customer orders and tracks order status.</p>
+    </div>
+
+    <div class="card">
+      <h2>Notification Service</h2>
+      <p>Sends order confirmations and system alerts.</p>
+    </div>
+  </section>
+
+  <section id="pipeline" class="info">
+    <h2>CI/CD Pipeline</h2>
+    <p>Checkout → Build → Test → Docker Build → Push → Deploy → Notify</p>
+  </section>
+
+  <section id="kubernetes" class="info">
+    <h2>Kubernetes Deployment</h2>
+    <p>Uses Deployments, Services, ConfigMaps, Secrets, and Network Policies.</p>
+  </section>
+
+  <footer id="contact">
+    <p>DevOps for Cloud Computing Final Project</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

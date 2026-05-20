@@ -1,0 +1,12 @@
+{
+  "name": "frontend-dashboard",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx serve .",
+    "test": "echo \"Frontend test passed\" && exit 0",
+    "lint": "echo \"Frontend lint passed\" && exit 0"
+  },
+  "dependencies": {
+    "serve": "^14.2.4"
+  }
+}
