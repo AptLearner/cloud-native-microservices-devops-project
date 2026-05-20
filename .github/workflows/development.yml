@@ -1,0 +1,82 @@
+name: Development CI/CD
+
+on:
+  push:
+    branches:
+      - develop
+  pull_request:
+    branches:
+      - develop
+
+jobs:
+  development-pipeline:
+    runs-on: ubuntu-latest
+    environment: development
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Test Frontend
+        working-directory: src/frontend
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Test User Service
+        working-directory: src/user-service
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Test Product Service
+        working-directory: src/product-service
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Test Order Service
+        working-directory: src/order-service
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Test Notification Service
+        working-directory: src/notification-service
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Docker Login
+        if: github.event_name == 'push'
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and Push Frontend Image
+        if: github.event_name == 'push'
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/frontend:dev ./src/frontend
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/frontend:dev
+
+      - name: Trigger Render Development Deploy
+        if: github.event_name == 'push'
+        env:
+          RENDER_DEV_DEPLOY_HOOK: ${{ secrets.RENDER_DEV_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$RENDER_DEV_DEPLOY_HOOK" ]; then
+            curl "$RENDER_DEV_DEPLOY_HOOK"
+          else
+            echo "Render development deploy hook not configured yet."
+          fi

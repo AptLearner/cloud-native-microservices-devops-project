@@ -1,0 +1,76 @@
+name: Production CI/CD
+
+on:
+  push:
+    branches:
+      - production
+
+jobs:
+  production-pipeline:
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Run Frontend Tests
+        working-directory: src/frontend
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Run User Service Tests
+        working-directory: src/user-service
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Run Product Service Tests
+        working-directory: src/product-service
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Run Order Service Tests
+        working-directory: src/order-service
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Run Notification Service Tests
+        working-directory: src/notification-service
+        run: |
+          npm install
+          npm test
+          npm run lint
+
+      - name: Docker Login
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build and Push Production Frontend Image
+        run: |
+          docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/frontend:production ./src/frontend
+          docker push ${{ secrets.DOCKERHUB_USERNAME }}/frontend:production
+
+      - name: Trigger Render Production Deploy
+        env:
+          RENDER_PRODUCTION_DEPLOY_HOOK: ${{ secrets.RENDER_PRODUCTION_DEPLOY_HOOK }}
+        run: |
+          if [ -n "$RENDER_PRODUCTION_DEPLOY_HOOK" ]; then
+            curl "$RENDER_PRODUCTION_DEPLOY_HOOK"
+          else
+            echo "Render production deploy hook not configured yet."
+          fi
